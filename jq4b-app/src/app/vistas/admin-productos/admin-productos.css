@@ -53,3 +53,12 @@ button {
 .separador {
   margin-top: 32px;
 }
+
+.vista-previa {
+  display: block;
+  max-width: 160px;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin: 8px 0;
+}

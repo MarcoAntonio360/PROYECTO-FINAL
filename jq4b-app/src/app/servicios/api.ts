@@ -44,6 +44,16 @@ export class Api {
     return await respuesta.json();
   }
 
+  async subirArchivo<T>(ruta: string, archivo: File): Promise<T> {
+    const formulario = new FormData();
+    formulario.append('archivo', archivo);
+    const respuesta = await this.llamar(ruta, {
+      method: 'POST',
+      body: formulario
+    });
+    return await respuesta.json();
+  }
+
   async eliminar(ruta: string): Promise<void> {
     await this.llamar(ruta, { method: 'DELETE' });
   }

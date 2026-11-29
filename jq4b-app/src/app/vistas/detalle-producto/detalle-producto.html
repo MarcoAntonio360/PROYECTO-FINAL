@@ -10,7 +10,13 @@
 
 @if (producto(); as p) {
   <div class="detalle">
-    <div class="imagen">{{ p.nombre.charAt(0) }}</div>
+    <div class="imagen">
+      @if (foto(p)) {
+        <img [src]="foto(p)" [alt]="p.nombre">
+      } @else {
+        {{ p.nombre.charAt(0) }}
+      }
+    </div>
 
     <div class="informacion">
       <h2>{{ p.nombre }}</h2>
