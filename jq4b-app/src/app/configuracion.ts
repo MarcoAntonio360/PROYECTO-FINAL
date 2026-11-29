@@ -9,3 +9,10 @@ export const CONFIG = {
   claveCarrito: 'carrito_tienda',
   claveFormularioEnvio: 'formulario_envio_tienda'
 };
+
+export function urlDeImagen(ruta: string | null | undefined): string {
+  if (ruta && ruta.startsWith('/imagenes/')) {
+    return CONFIG.apiUrl + ruta;
+  }
+  return '';
+}

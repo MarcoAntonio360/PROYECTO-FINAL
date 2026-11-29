@@ -10,10 +10,12 @@ namespace Controllers
     public class ProductosController : ControllerBase
     {
         private readonly TiendaContext _bd;
+        private readonly IWebHostEnvironment _entorno;
 
-        public ProductosController(TiendaContext bd)
+        public ProductosController(TiendaContext bd, IWebHostEnvironment entorno)
         {
             _bd = bd;
+            _entorno = entorno;
         }
 
         [HttpGet]
@@ -42,6 +44,41 @@ namespace Controllers
                 return NotFound(new { mensaje = "Producto no encontrado." });
             }
             return Ok(producto);
+        }
+
+        [HttpPost("imagen")]
+        public async Task<IActionResult> SubirImagen(IFormFile archivo)
+        {
+            if (archivo == null || archivo.Length == 0)
+            {
+                return BadRequest(new { mensaje = "Seleccione una imagen." });
+            }
+
+            if (archivo.Length > 2 * 1024 * 1024)
+            {
+                return BadRequest(new { mensaje = "La imagen no debe pesar más de 2 MB." });
+            }
+
+            var extension = Path.GetExtension(archivo.FileName).ToLower();
+            var permitidas = new[] { ".jpg", ".jpeg", ".png", ".webp" };
+            if (!permitidas.Contains(extension))
+            {
+                return BadRequest(new { mensaje = "Solo se permiten imágenes JPG, PNG o WEBP." });
+            }
+
+            var raiz = _entorno.WebRootPath ?? Path.Combine(_entorno.ContentRootPath, "wwwroot");
+            var carpeta = Path.Combine(raiz, "imagenes");
+            Directory.CreateDirectory(carpeta);
+
+            var nombre = Guid.NewGuid().ToString("N") + extension;
+            var rutaArchivo = Path.Combine(carpeta, nombre);
+
+            using (var flujo = new FileStream(rutaArchivo, FileMode.Create))
+            {
+                await archivo.CopyToAsync(flujo);
+            }
+
+            return Ok(new { ruta = "/imagenes/" + nombre });
         }
 
         [HttpPost]

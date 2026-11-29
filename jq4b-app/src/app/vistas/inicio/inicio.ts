@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Productos } from '../../servicios/productos';
 import { Usuarios } from '../../servicios/usuarios';
 import { Producto } from '../../modelos/producto';
+import { urlDeImagen } from '../../configuracion';
 
 @Component({
   selector: 'app-inicio',
@@ -28,5 +29,9 @@ export class Inicio implements OnInit {
 
   destacados(): Producto[] {
     return this.productos.productos().slice(0, 4);
+  }
+
+  foto(producto: Producto): string {
+    return urlDeImagen(producto.imagen);
   }
 }
