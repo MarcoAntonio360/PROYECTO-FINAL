@@ -9,6 +9,7 @@ import { Checkout } from './vistas/checkout/checkout';
 import { MisPedidos } from './vistas/mis-pedidos/mis-pedidos';
 import { AdminProductos } from './vistas/admin-productos/admin-productos';
 import { AdminPedidos } from './vistas/admin-pedidos/admin-pedidos';
+import { requiereSesion, requiereAdministrador } from './guardias/guardias';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'inicio', pathMatch: 'full' },
@@ -18,9 +19,9 @@ export const routes: Routes = [
   { path: 'catalogo', component: Catalogo },
   { path: 'producto/:id', component: DetalleProducto },
   { path: 'carrito', component: Carrito },
-  { path: 'checkout', component: Checkout },
-  { path: 'mis-pedidos', component: MisPedidos },
-  { path: 'admin/productos', component: AdminProductos },
-  { path: 'admin/pedidos', component: AdminPedidos },
+  { path: 'checkout', component: Checkout, canActivate: [requiereSesion] },
+  { path: 'mis-pedidos', component: MisPedidos, canActivate: [requiereSesion] },
+  { path: 'admin/productos', component: AdminProductos, canActivate: [requiereAdministrador] },
+  { path: 'admin/pedidos', component: AdminPedidos, canActivate: [requiereAdministrador] },
   { path: '**', redirectTo: 'inicio' }
 ];
