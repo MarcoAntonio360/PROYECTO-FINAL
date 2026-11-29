@@ -30,6 +30,8 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.UseWebSockets();
 app.UseCors("PermitirClientes");
 app.UseAuthorization();
@@ -50,5 +52,7 @@ app.MapHub<EnviosHub>("/enviosHub", options =>
                          HttpTransportType.ServerSentEvents |
                          HttpTransportType.LongPolling;
 });
+
+app.MapFallbackToFile("index.html");
 
 app.Run();

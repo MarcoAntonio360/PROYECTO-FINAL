@@ -1,9 +1,6 @@
 <h2>Mis pedidos</h2>
 @if (usuarios.usuarioActual()) {
-  <p>
-    Tiempo real:
-    <span [class]="hub.claseEstado()">{{ hub.estadoConexion() }}</span>
-  </p>
+  
 }
 
 @if (!usuarios.usuarioActual()) {

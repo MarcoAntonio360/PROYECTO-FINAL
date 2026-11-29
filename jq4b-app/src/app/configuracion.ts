@@ -1,6 +1,7 @@
+const enDesarrollo = window.location.port === '4200';
 export const CONFIG = {
-  apiUrl: 'http://localhost:5000',
-  hubUrl: 'http://localhost:5000/enviosHub',
+  apiUrl: enDesarrollo ? 'http://localhost:5000' : '',
+  hubUrl: enDesarrollo ? 'http://localhost:5000/enviosHub' : '/enviosHub',
   centroMapa: [19.8167, -97.3667] as [number, number],
   zoomInicial: 13,
   ubicacionTienda: [19.8167, -97.3667] as [number, number],
