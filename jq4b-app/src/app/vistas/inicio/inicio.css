@@ -35,7 +35,7 @@
 
 .productos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
@@ -75,4 +75,38 @@
 
 .error {
   color: red;
+}
+
+@media (max-width: 900px) {
+  .productos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .portada {
+    padding: 20px 16px;
+  }
+
+  .productos {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .tarjeta {
+    padding: 8px;
+  }
+
+  .imagen {
+    height: 90px;
+    font-size: 36px;
+  }
+
+  .tarjeta h3 {
+    font-size: 15px;
+  }
+
+  .precio {
+    font-size: 17px;
+  }
 }
