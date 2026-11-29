@@ -6,6 +6,7 @@ import { Productos } from '../../servicios/productos';
 import { Categorias } from '../../servicios/categorias';
 import { CarritoCompras } from '../../servicios/carrito';
 import { Producto } from '../../modelos/producto';
+import { urlDeImagen } from '../../configuracion';
 
 @Component({
   selector: 'app-catalogo',
@@ -52,6 +53,10 @@ export class Catalogo implements OnInit {
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  foto(producto: Producto): string {
+    return urlDeImagen(producto.imagen);
   }
 
   agregar(producto: Producto): void {

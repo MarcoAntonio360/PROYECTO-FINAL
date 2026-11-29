@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Productos } from '../../servicios/productos';
 import { CarritoCompras } from '../../servicios/carrito';
 import { Producto } from '../../modelos/producto';
+import { urlDeImagen } from '../../configuracion';
 
 @Component({
   selector: 'app-detalle-producto',
@@ -42,6 +43,10 @@ export class DetalleProducto implements OnInit {
     } finally {
       this.cargando.set(false);
     }
+  }
+
+  foto(producto: Producto): string {
+    return urlDeImagen(producto.imagen);
   }
 
   agregar(): void {

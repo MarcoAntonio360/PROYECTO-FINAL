@@ -25,7 +25,13 @@
 <div class="productos">
   @for (producto of productos.productos(); track producto.id) {
     <div class="tarjeta">
-      <div class="imagen">{{ producto.nombre.charAt(0) }}</div>
+      <div class="imagen">
+        @if (foto(producto)) {
+          <img [src]="foto(producto)" [alt]="producto.nombre">
+        } @else {
+          {{ producto.nombre.charAt(0) }}
+        }
+      </div>
       <h3>{{ producto.nombre }}</h3>
       <p class="categoria">{{ producto.categoria?.nombre }}</p>
       <p class="precio">{{ producto.precio | currency }}</p>

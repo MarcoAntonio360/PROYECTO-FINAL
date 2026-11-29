@@ -1,10 +1,12 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Productos } from '../../servicios/productos';
 import { Categorias } from '../../servicios/categorias';
+import { Api } from '../../servicios/api';
 import { TablaProductos } from '../../componentes/tabla-productos/tabla-productos';
 import { GestionCategorias } from '../../componentes/gestion-categorias/gestion-categorias';
 import { Producto, ProductoNuevo } from '../../modelos/producto';
+import { urlDeImagen } from '../../configuracion';
 
 @Component({
   selector: 'app-admin-productos',
@@ -15,6 +17,7 @@ import { Producto, ProductoNuevo } from '../../modelos/producto';
 export class AdminProductos implements OnInit {
   productos = inject(Productos);
   categorias = inject(Categorias);
+  api = inject(Api);
 
   idEditando = signal(0);
   nombre = signal('');
@@ -26,9 +29,12 @@ export class AdminProductos implements OnInit {
 
   cargando = signal(false);
   guardando = signal(false);
+  subiendoImagen = signal(false);
   error = signal('');
   mensaje = signal('');
   exito = signal(false);
+
+  urlImagen = computed(() => urlDeImagen(this.imagen()));
 
   async ngOnInit(): Promise<void> {
     this.cargando.set(true);
@@ -45,6 +51,44 @@ export class AdminProductos implements OnInit {
     }
   }
 
+  async elegirImagen(evento: Event): Promise<void> {
+    const campo = evento.target as HTMLInputElement;
+    const archivo = campo.files ? campo.files[0] : null;
+    if (!archivo) return;
+
+    this.exito.set(false);
+    this.mensaje.set('');
+
+    if (!archivo.type.startsWith('image/')) {
+      this.mensaje.set('El archivo seleccionado no es una imagen.');
+      campo.value = '';
+      return;
+    }
+
+    if (archivo.size > 2 * 1024 * 1024) {
+      this.mensaje.set('La imagen no debe pesar más de 2 MB.');
+      campo.value = '';
+      return;
+    }
+
+    this.subiendoImagen.set(true);
+
+    try {
+      const respuesta = await this.api.subirArchivo<{ ruta: string }>('/api/productos/imagen', archivo);
+      this.imagen.set(respuesta.ruta);
+    } catch (err) {
+      const fallo = err as Error;
+      this.mensaje.set(fallo.message);
+    } finally {
+      this.subiendoImagen.set(false);
+      campo.value = '';
+    }
+  }
+
+  quitarImagen(): void {
+    this.imagen.set('');
+  }
+
   editar(producto: Producto): void {
     this.idEditando.set(producto.id);
     this.nombre.set(producto.nombre);
@@ -57,7 +101,7 @@ export class AdminProductos implements OnInit {
     window.scrollTo(0, 0);
   }
 
-    async eliminar(producto: Producto): Promise<void> {
+  async eliminar(producto: Producto): Promise<void> {
     const seguro = confirm('¿Eliminar el producto "' + producto.nombre + '"?');
     if (!seguro) return;
 

@@ -47,7 +47,7 @@
 }
 
 .imagen {
-  height: 120px;
+  height: 160px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,6 +55,14 @@
   color: #1f3a5f;
   font-size: 48px;
   font-weight: bold;
+  border-radius: 6px;
+}
+
+.imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: white;
   border-radius: 6px;
 }
 
@@ -98,7 +106,7 @@
   }
 
   .imagen {
-    height: 90px;
+    height: 110px;
     font-size: 36px;
   }
 
