@@ -9,6 +9,7 @@ export class Productos {
   private readonly api = inject(Api);
 
   productos = signal<Producto[]>([]);
+  texto = signal('');
 
   async cargar(idCategoria?: number): Promise<void> {
     let ruta = '/api/productos';

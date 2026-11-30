@@ -1,13 +1,19 @@
 .formulario {
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-  padding: 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  padding: 20px;
   margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.08);
+}
+
+.formulario h3 {
+  margin-top: 0;
+  color: var(--color-principal);
 }
 
 form {
-  max-width: 360px;
+  max-width: 420px;
 }
 
 .campo {
@@ -18,10 +24,14 @@ form {
 
 .campo label {
   margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--color-principal);
 }
 
 .campo input {
-  padding: 8px;
+  padding: 10px;
+  background: #fbfdfc;
 }
 
 .botones,
@@ -32,6 +42,9 @@ form {
 
 .contenedor-tabla {
   overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.08);
 }
 
 table {
@@ -42,30 +55,36 @@ table {
 
 th,
 td {
-  padding: 10px;
+  padding: 12px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-borde);
 }
 
 th {
-  background: #dbe4f0;
+  background: var(--color-suave);
+  color: var(--color-principal);
 }
 
-button {
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: #f3f9f5;
+}
+
+.acciones button {
   padding: 6px 14px;
-  cursor: pointer;
 }
 
-.principal {
-  background: #1f3a5f;
+button.peligro {
+  background: #b42318;
   color: white;
-  border: none;
-  border-radius: 4px;
-  padding: 8px 16px;
 }
 
-.peligro {
-  color: #b00020;
+button.peligro:hover:not(:disabled) {
+  background: #8a1a11;
+  box-shadow: 0 4px 10px rgba(180, 35, 24, 0.35);
 }
 
 .error {
@@ -73,5 +92,6 @@ button {
 }
 
 .exito {
-  color: green;
+  color: var(--color-principal-claro);
+  font-weight: bold;
 }

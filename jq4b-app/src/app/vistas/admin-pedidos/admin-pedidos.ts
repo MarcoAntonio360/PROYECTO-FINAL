@@ -56,6 +56,16 @@ export class AdminPedidos implements OnInit, AfterViewInit, OnDestroy {
     };
   });
 
+    resumen = computed(() => {
+    const lista = this.pedidos.pedidos();
+    let ventas = 0;
+    for (const pedido of lista) {
+      ventas += pedido.total;
+    }
+    const entregados = lista.filter((p) => p.estado === 'Entregado').length;
+    return { pedidos: lista.length, ventas: ventas, entregados: entregados };
+  });
+
   private mapaLeaflet: L.Map | null = null;
   private capa: L.LayerGroup | null = null;
   private readonly ultimoPunto = 2;

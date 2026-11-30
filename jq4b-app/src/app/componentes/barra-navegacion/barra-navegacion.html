@@ -1,18 +1,46 @@
-<nav>
-  <a routerLink="/inicio">Inicio</a>
-  <a routerLink="/catalogo">Catálogo</a>
-  <a routerLink="/carrito">Carrito ({{ carrito.cantidadTotal() }})</a>
+<header>
+  <div class="barra">
+    <a class="logo" routerLink="/inicio" (click)="cerrarMenu()">Tienda <span>Online</span></a>
 
-  @if (usuarios.usuarioActual()) {
-    <a routerLink="/mis-pedidos">Mis pedidos</a>
-    @if (usuarios.esAdministrador()) {
-      <a routerLink="/admin/productos">Admin productos</a>
-      <a routerLink="/admin/pedidos">Admin pedidos</a>
-    }
-    <span class="usuario">{{ usuarios.usuarioActual()?.nombre }}</span>
-    <button type="button" (click)="cerrarSesion()">Salir</button>
-  } @else {
-    <a routerLink="/login">Iniciar sesión</a>
-    <a routerLink="/registro">Registro</a>
-  }
-</nav>
+    <form class="buscador" (ngSubmit)="buscar()">
+      <input
+        type="text"
+        name="busqueda"
+        placeholder="Buscar productos, categorías…"
+        [ngModel]="productos.texto()"
+        (ngModelChange)="productos.texto.set($event)"
+      >
+      <button type="submit">Buscar</button>
+    </form>
+
+    <div class="cuenta">
+      @if (usuarios.usuarioActual()) {
+        <span class="usuario">Hola, {{ usuarios.usuarioActual()?.nombre }}</span>
+        <button type="button" class="salir" (click)="cerrarSesion()">Salir</button>
+      } @else {
+        <a routerLink="/login">Iniciar sesión</a>
+        <a routerLink="/registro">Registro</a>
+      }
+      <a class="carrito" routerLink="/carrito" (click)="cerrarMenu()">
+        Carrito <span class="contador">{{ carrito.cantidadTotal() }}</span>
+      </a>
+    </div>
+
+    <button type="button" class="hamburguesa" (click)="alternarMenu()">☰</button>
+  </div>
+
+  <nav [class.abierto]="menuAbierto()">
+    <div class="enlaces">
+      <a routerLink="/inicio" routerLinkActive="activo" (click)="cerrarMenu()">Inicio</a>
+      <a routerLink="/catalogo" routerLinkActive="activo" (click)="cerrarMenu()">Catálogo</a>
+
+      @if (usuarios.usuarioActual()) {
+        <a routerLink="/mis-pedidos" routerLinkActive="activo" (click)="cerrarMenu()">Mis pedidos</a>
+        @if (usuarios.esAdministrador()) {
+          <a routerLink="/admin/productos" routerLinkActive="activo" (click)="cerrarMenu()">Admin productos</a>
+          <a routerLink="/admin/pedidos" routerLinkActive="activo" (click)="cerrarMenu()">Admin pedidos</a>
+        }
+      }
+    </div>
+  </nav>
+</header>

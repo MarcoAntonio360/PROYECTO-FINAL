@@ -1,68 +1,28 @@
 .detalle {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
+  gap: 28px;
   margin-top: 16px;
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  padding: 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.1);
+  animation: aparecer 0.6s ease both;
 }
 
 .imagen {
-  width: 260px;
-  height: 260px;
+  width: 300px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #dbe4f0;
-  color: #1f3a5f;
+  background: var(--color-suave);
+  color: var(--color-principal);
   font-size: 96px;
   font-weight: bold;
-  border-radius: 8px;
-}
-
-.informacion {
-  flex: 1;
-  min-width: 240px;
-}
-
-.categoria {
-  color: #666;
-}
-
-.precio {
-  font-size: 26px;
-  font-weight: bold;
-}
-
-.cantidad {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.cantidad input {
-  width: 70px;
-  padding: 6px;
-}
-
-.principal {
-  padding: 8px 18px;
-  background: #1f3a5f;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.error {
-  color: red;
-}
-
-.aviso {
-  color: green;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
 .imagen img {
@@ -70,5 +30,74 @@
   height: 100%;
   object-fit: contain;
   background: white;
-  border-radius: 6px;
+  transition: transform 0.4s;
+}
+
+.imagen:hover img {
+  transform: scale(1.06);
+}
+
+.informacion {
+  flex: 1;
+  min-width: 240px;
+}
+
+.informacion h2 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+.categoria {
+  display: inline-block;
+  background: var(--color-suave);
+  color: var(--color-principal);
+  font-size: 13px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.precio {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--color-precio);
+}
+
+.cantidad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.cantidad label {
+  font-weight: bold;
+  color: var(--color-principal);
+}
+
+.cantidad input {
+  width: 70px;
+  padding: 8px;
+}
+
+.principal {
+  padding: 12px 28px;
+  font-size: 16px;
+}
+
+.error {
+  color: red;
+}
+
+.aviso {
+  color: var(--color-principal-claro);
+  font-weight: bold;
+  animation: aparecer 0.4s ease;
+}
+
+@media (max-width: 600px) {
+  .imagen {
+    width: 100%;
+    height: 240px;
+  }
 }

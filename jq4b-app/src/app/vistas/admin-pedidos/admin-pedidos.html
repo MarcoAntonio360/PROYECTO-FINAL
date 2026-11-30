@@ -13,8 +13,8 @@
         <tr>
           <th>Pedido</th>
           <th>Cliente</th>
-          <th>Fecha</th>
-          <th>Dirección</th>
+          <th class="solo-escritorio">Fecha</th>
+          <th class="solo-escritorio">Dirección</th>
           <th>Total</th>
           <th>Estado</th>
           <th></th>
@@ -25,8 +25,8 @@
           <tr [class.seleccionada]="pedidoSeleccionado()?.id === pedido.id">
             <td>{{ pedido.id }}</td>
             <td>{{ pedido.usuario?.nombre }}</td>
-            <td>{{ pedido.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
-            <td>{{ pedido.direccionEntrega }}</td>
+            <td class="solo-escritorio">{{ pedido.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td class="solo-escritorio">{{ pedido.direccionEntrega }}</td>
             <td>{{ pedido.total | currency }}</td>
             <td>{{ pedido.estado }}</td>
             <td>
@@ -78,31 +78,48 @@
   <div id="mapaAdmin"></div>
 </section>
 
-
-  <section class="graficas">
+<section class="graficas">
   <h3>Estadísticas</h3>
 
+  <div class="resumen">
+    <div class="dato">
+      <span>Pedidos totales</span>
+      <strong>{{ resumen().pedidos }}</strong>
+    </div>
+    <div class="dato">
+      <span>Ventas totales</span>
+      <strong>{{ resumen().ventas | currency }}</strong>
+    </div>
+    <div class="dato">
+      <span>Pedidos entregados</span>
+      <strong>{{ resumen().entregados }}</strong>
+    </div>
+  </div>
+
+  <div class="rejilla">
     <app-grafica
-    tipo="bar"
-    titulo="Pedidos por estado"
-    nombreDatos="Pedidos"
-    [etiquetas]="pedidosPorEstado().etiquetas"
-    [valores]="pedidosPorEstado().valores"
-  />
+      tipo="doughnut"
+      titulo="Pedidos por estado"
+      nombreDatos="Pedidos"
+      [etiquetas]="pedidosPorEstado().etiquetas"
+      [valores]="pedidosPorEstado().valores"
+    />
 
     <app-grafica
-    tipo="bar"
-    titulo="Ventas por fecha"
-    nombreDatos="Ventas ($)"
-    [etiquetas]="ventasPorFecha().etiquetas"
-    [valores]="ventasPorFecha().valores"
-  />
+      tipo="bar"
+      titulo="Ventas por categoría"
+      nombreDatos="Ventas ($)"
+      [etiquetas]="ventasPorCategoria().etiquetas"
+      [valores]="ventasPorCategoria().valores"
+    />
 
-   <app-grafica
-    tipo="bar"
-    titulo="Ventas por categoría"
-    nombreDatos="Ventas ($)"
-    [etiquetas]="ventasPorCategoria().etiquetas"
-    [valores]="ventasPorCategoria().valores"
-  />
+    <app-grafica
+      class="completa"
+      tipo="line"
+      titulo="Ventas por fecha"
+      nombreDatos="Ventas ($)"
+      [etiquetas]="ventasPorFecha().etiquetas"
+      [valores]="ventasPorFecha().valores"
+    />
+  </div>
 </section>
