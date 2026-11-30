@@ -78,31 +78,48 @@
   <div id="mapaAdmin"></div>
 </section>
 
-
-  <section class="graficas">
+<section class="graficas">
   <h3>Estadísticas</h3>
 
+  <div class="resumen">
+    <div class="dato">
+      <span>Pedidos totales</span>
+      <strong>{{ resumen().pedidos }}</strong>
+    </div>
+    <div class="dato">
+      <span>Ventas totales</span>
+      <strong>{{ resumen().ventas | currency }}</strong>
+    </div>
+    <div class="dato">
+      <span>Pedidos entregados</span>
+      <strong>{{ resumen().entregados }}</strong>
+    </div>
+  </div>
+
+  <div class="rejilla">
     <app-grafica
-    tipo="bar"
-    titulo="Pedidos por estado"
-    nombreDatos="Pedidos"
-    [etiquetas]="pedidosPorEstado().etiquetas"
-    [valores]="pedidosPorEstado().valores"
-  />
+      tipo="doughnut"
+      titulo="Pedidos por estado"
+      nombreDatos="Pedidos"
+      [etiquetas]="pedidosPorEstado().etiquetas"
+      [valores]="pedidosPorEstado().valores"
+    />
 
     <app-grafica
-    tipo="bar"
-    titulo="Ventas por fecha"
-    nombreDatos="Ventas ($)"
-    [etiquetas]="ventasPorFecha().etiquetas"
-    [valores]="ventasPorFecha().valores"
-  />
+      tipo="bar"
+      titulo="Ventas por categoría"
+      nombreDatos="Ventas ($)"
+      [etiquetas]="ventasPorCategoria().etiquetas"
+      [valores]="ventasPorCategoria().valores"
+    />
 
-   <app-grafica
-    tipo="bar"
-    titulo="Ventas por categoría"
-    nombreDatos="Ventas ($)"
-    [etiquetas]="ventasPorCategoria().etiquetas"
-    [valores]="ventasPorCategoria().valores"
-  />
+    <app-grafica
+      class="completa"
+      tipo="line"
+      titulo="Ventas por fecha"
+      nombreDatos="Ventas ($)"
+      [etiquetas]="ventasPorFecha().etiquetas"
+      [valores]="ventasPorFecha().valores"
+    />
+  </div>
 </section>
