@@ -1,46 +1,79 @@
 <div class="pagina">
   <div class="tarjeta-registro">
-    <h2>Crear cuenta</h2>
-    <p class="subtitulo">Regístrese para comprar y seguir sus pedidos</p>
+    @if (paso() === 'datos') {
+      <h2>Crear cuenta</h2>
+      <p class="subtitulo">Regístrese para comprar y seguir sus pedidos</p>
 
-    <form (ngSubmit)="registrar()">
-      <div class="campo">
-        <label>Nombre</label>
-        <input type="text" name="nombre" placeholder="Su nombre completo" [(ngModel)]="nombre">
-      </div>
+      <form (ngSubmit)="registrar()">
+        <div class="campo">
+          <label>Nombre</label>
+          <input type="text" name="nombre" placeholder="Su nombre completo" [(ngModel)]="nombre">
+        </div>
 
-      <div class="campo">
-        <label>Correo</label>
-        <input type="email" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correo">
-      </div>
+        <div class="campo">
+          <label>Correo</label>
+          <input type="email" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correo">
+        </div>
 
-      <div class="campo">
-        <label>Contraseña</label>
-        <input type="password" name="contrasena" placeholder="Mínimo 6 caracteres" [(ngModel)]="contrasena">
-      </div>
+        <div class="campo">
+          <label>Contraseña</label>
+          <input type="password" name="contrasena" placeholder="Mínimo 6 caracteres" [(ngModel)]="contrasena">
+        </div>
 
-      <div class="campo">
-        <label>Confirmar contraseña</label>
-        <input type="password" name="confirmacion" placeholder="Repita su contraseña" [(ngModel)]="confirmacion">
-      </div>
+        <div class="campo">
+          <label>Confirmar contraseña</label>
+          <input type="password" name="confirmacion" placeholder="Repita su contraseña" [(ngModel)]="confirmacion">
+        </div>
 
-      <div class="campo">
-        <label>Teléfono (opcional)</label>
-        <input type="text" name="telefono" placeholder="Para contactarlo en la entrega" [(ngModel)]="telefono">
-      </div>
+        <div class="campo">
+          <label>Teléfono (opcional)</label>
+          <input type="text" name="telefono" placeholder="Para contactarlo en la entrega" [(ngModel)]="telefono">
+        </div>
 
-      <div class="campo">
-        <label>Dirección (opcional)</label>
-        <input type="text" name="direccion" placeholder="Calle, número y colonia" [(ngModel)]="direccion">
-      </div>
+        <div class="campo">
+          <label>Dirección (opcional)</label>
+          <input type="text" name="direccion" placeholder="Calle, número y colonia" [(ngModel)]="direccion">
+        </div>
 
-      <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Guardando…' : 'Crear cuenta' }}</button>
-    </form>
+        <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Enviando código…' : 'Crear cuenta' }}</button>
+      </form>
 
-    @if (mensaje()) {
-      <p [class.exito]="exito()" [class.error]="!exito()">{{ mensaje() }}</p>
+      @if (mensaje()) {
+        <p [class.exito]="exito()" [class.error]="!exito()">{{ mensaje() }}</p>
+      }
+
+      <p class="pie">¿Ya tiene cuenta? <a routerLink="/login">Inicie sesión aquí</a></p>
+      <p class="pie">¿Ya tiene un código? <a class="enlace" (click)="irACodigo()">Verificar mi correo</a></p>
+    } @else {
+      <h2>Verifique su correo</h2>
+      <p class="subtitulo">Escriba el código de 6 dígitos que le enviamos</p>
+
+      @if (!verificado()) {
+        <form (ngSubmit)="verificar()">
+          <div class="campo">
+            <label>Correo</label>
+            <input type="email" name="correoCodigo" placeholder="correo@ejemplo.com" [(ngModel)]="correo">
+          </div>
+
+          <div class="campo">
+            <label>Código</label>
+            <input class="codigo" type="text" name="codigo" inputmode="numeric" maxlength="6" placeholder="000000" [(ngModel)]="codigo">
+          </div>
+
+          <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Verificando…' : 'Verificar correo' }}</button>
+          <button type="button" class="secundario" [disabled]="cargando()" (click)="reenviar()">Reenviar código</button>
+        </form>
+      }
+
+      @if (mensaje()) {
+        <p [class.exito]="exito()" [class.error]="!exito()">{{ mensaje() }}</p>
+      }
+
+      @if (verificado()) {
+        <p class="pie"><a routerLink="/login">Ir a iniciar sesión</a></p>
+      } @else {
+        <p class="pie"><a class="enlace" (click)="irADatos()">Volver al registro</a></p>
+      }
     }
-
-    <p class="pie">¿Ya tiene cuenta? <a routerLink="/login">Inicie sesión aquí</a></p>
   </div>
 </div>

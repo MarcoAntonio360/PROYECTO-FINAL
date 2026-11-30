@@ -172,3 +172,28 @@ form button {
     padding: 24px 16px;
   }
 }
+.campo input.codigo {
+  text-align: center;
+  font-size: 26px;
+  letter-spacing: 10px;
+  font-weight: bold;
+}
+
+form button.secundario {
+  background: transparent;
+  color: var(--color-principal);
+  border: 2px solid var(--color-principal);
+  box-shadow: none;
+  animation: none;
+}
+
+form button.secundario:hover:not(:disabled) {
+  background: var(--color-principal);
+  color: white;
+}
+
+.enlace {
+  cursor: pointer;
+  color: var(--color-principal-claro);
+  text-decoration: underline;
+}

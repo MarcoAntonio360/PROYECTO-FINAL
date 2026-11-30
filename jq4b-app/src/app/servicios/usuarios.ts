@@ -22,8 +22,21 @@ export class Usuarios {
     return usuario;
   }
 
-  async registrar(datos: RegistroUsuario): Promise<Usuario> {
-    return await this.api.enviar<Usuario>('/api/usuarios/registro', 'POST', datos);
+  async registrar(datos: RegistroUsuario): Promise<{ mensaje: string; correo: string }> {
+    return await this.api.enviar<{ mensaje: string; correo: string }>('/api/usuarios/registro', 'POST', datos);
+  }
+
+  async verificarCodigo(correo: string, codigo: string): Promise<{ mensaje: string }> {
+    return await this.api.enviar<{ mensaje: string }>('/api/usuarios/verificar', 'POST', {
+      correo: correo,
+      codigo: codigo
+    });
+  }
+
+  async reenviarCodigo(correo: string): Promise<{ mensaje: string }> {
+    return await this.api.enviar<{ mensaje: string }>('/api/usuarios/reenviar-codigo', 'POST', {
+      correo: correo
+    });
   }
 
   cerrarSesion(): void {

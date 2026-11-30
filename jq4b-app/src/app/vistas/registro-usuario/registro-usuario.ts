@@ -12,15 +12,30 @@ import { Usuarios } from '../../servicios/usuarios';
 export class RegistroUsuario {
   private readonly usuarios = inject(Usuarios);
 
+  paso = signal<'datos' | 'codigo'>('datos');
   nombre = signal('');
   correo = signal('');
   contrasena = signal('');
   confirmacion = signal('');
   telefono = signal('');
   direccion = signal('');
+  codigo = signal('');
   mensaje = signal('');
   exito = signal(false);
   cargando = signal(false);
+  verificado = signal(false);
+
+  irACodigo(): void {
+    this.mensaje.set('');
+    this.exito.set(false);
+    this.paso.set('codigo');
+  }
+
+  irADatos(): void {
+    this.mensaje.set('');
+    this.exito.set(false);
+    this.paso.set('datos');
+  }
 
   async registrar(): Promise<void> {
     const nombre = this.nombre().trim();
@@ -55,21 +70,76 @@ export class RegistroUsuario {
     this.mensaje.set('');
 
     try {
-      await this.usuarios.registrar({
+      const respuesta = await this.usuarios.registrar({
         nombre: nombre,
         correo: correo,
         contrasena: contrasena,
         telefono: telefono || null,
         direccion: direccion || null
       });
-      this.exito.set(true);
-      this.mensaje.set('Cuenta creada correctamente. Ya puede iniciar sesión.');
-      this.nombre.set('');
-      this.correo.set('');
       this.contrasena.set('');
       this.confirmacion.set('');
-      this.telefono.set('');
-      this.direccion.set('');
+      this.codigo.set('');
+      this.paso.set('codigo');
+      this.exito.set(true);
+      this.mensaje.set(respuesta.mensaje);
+    } catch (err) {
+      const error = err as Error;
+      this.mensaje.set(error.message);
+    } finally {
+      this.cargando.set(false);
+    }
+  }
+
+  async verificar(): Promise<void> {
+    const correo = this.correo().trim();
+    const codigo = this.codigo().trim();
+
+    this.exito.set(false);
+
+    if (!correo.includes('@')) {
+      this.mensaje.set('Escriba el correo con el que se registró.');
+      return;
+    }
+
+    if (codigo.length !== 6) {
+      this.mensaje.set('El código tiene 6 dígitos.');
+      return;
+    }
+
+    this.cargando.set(true);
+    this.mensaje.set('');
+
+    try {
+      const respuesta = await this.usuarios.verificarCodigo(correo, codigo);
+      this.verificado.set(true);
+      this.exito.set(true);
+      this.mensaje.set(respuesta.mensaje);
+    } catch (err) {
+      const error = err as Error;
+      this.mensaje.set(error.message);
+    } finally {
+      this.cargando.set(false);
+    }
+  }
+
+  async reenviar(): Promise<void> {
+    const correo = this.correo().trim();
+
+    this.exito.set(false);
+
+    if (!correo.includes('@')) {
+      this.mensaje.set('Escriba el correo con el que se registró.');
+      return;
+    }
+
+    this.cargando.set(true);
+    this.mensaje.set('');
+
+    try {
+      const respuesta = await this.usuarios.reenviarCodigo(correo);
+      this.exito.set(true);
+      this.mensaje.set(respuesta.mensaje);
     } catch (err) {
       const error = err as Error;
       this.mensaje.set(error.message);

@@ -27,5 +27,20 @@ namespace Modelos
 
         [Column("direccion")]
         public string? Direccion { get; set; }
+
+        [Column("verificado")]
+        public bool Verificado { get; set; }
+
+        [Column("codigo_verificacion")]
+        [JsonIgnore]
+        public string? CodigoVerificacion { get; set; }
+
+        [Column("codigo_expira")]
+        [JsonIgnore]
+        public DateTime? CodigoExpira { get; set; }
+
+        [Column("intentos_codigo")]
+        [JsonIgnore]
+        public int IntentosCodigo { get; set; }
     }
 }
