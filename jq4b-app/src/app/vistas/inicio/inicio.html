@@ -1,8 +1,9 @@
 <section class="portada">
   @if (usuarios.usuarioActual()) {
-    <p>Bienvenido, {{ usuarios.usuarioActual()?.nombre }}</p>
+    <h1>Bienvenido, {{ usuarios.usuarioActual()?.nombre }}</h1>
+  } @else {
+    <h1>Tienda Online</h1>
   }
-  <h1>Tienda Online</h1>
   <p>Compre desde su casa y reciba su pedido a domicilio. Siga su paquete en el mapa en tiempo real.</p>
   <div class="botones">
     <a class="boton" routerLink="/catalogo">Ver catálogo</a>

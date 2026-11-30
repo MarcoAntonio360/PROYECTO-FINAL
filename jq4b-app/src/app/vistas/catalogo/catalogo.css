@@ -1,10 +1,13 @@
 .filtro {
   margin-bottom: 16px;
+  font-weight: bold;
+  color: var(--color-principal);
 }
 
 .filtro select {
-  padding: 6px;
+  padding: 8px;
   margin-left: 8px;
+  background: white;
 }
 
 .productos {
@@ -15,9 +18,29 @@
 
 .tarjeta {
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
   padding: 12px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  animation: aparecer 0.6s ease both;
+}
+
+.tarjeta:nth-child(4n + 2) {
+  animation-delay: 0.1s;
+}
+
+.tarjeta:nth-child(4n + 3) {
+  animation-delay: 0.2s;
+}
+
+.tarjeta:nth-child(4n + 4) {
+  animation-delay: 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(11, 61, 46, 0.18);
+  border-color: var(--color-acento);
 }
 
 .imagen {
@@ -25,11 +48,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #dbe4f0;
-  color: #1f3a5f;
+  background: var(--color-suave);
+  color: var(--color-principal);
   font-size: 48px;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .imagen img {
@@ -37,7 +61,11 @@
   height: 100%;
   object-fit: contain;
   background: white;
-  border-radius: 6px;
+  transition: transform 0.3s;
+}
+
+.tarjeta:hover .imagen img {
+  transform: scale(1.08);
 }
 
 .tarjeta h3 {
@@ -45,13 +73,14 @@
 }
 
 .categoria {
-  color: #666;
+  color: #6b8577;
   margin: 0 0 8px;
 }
 
 .precio {
   font-size: 20px;
   font-weight: bold;
+  color: var(--color-precio);
   margin: 0 0 8px;
 }
 
@@ -61,25 +90,14 @@
   align-items: center;
 }
 
-button {
-  padding: 6px 14px;
-  cursor: pointer;
-}
-
 .error {
   color: red;
 }
 
 .aviso {
-  color: green;
-}
-
-.estado-warn {
-  color: orange;
-}
-
-.estado-error {
-  color: red;
+  color: var(--color-principal-claro);
+  font-weight: bold;
+  animation: aparecer 0.4s ease;
 }
 
 @media (max-width: 900px) {

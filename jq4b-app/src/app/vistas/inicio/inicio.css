@@ -1,12 +1,46 @@
 .portada {
-  background: #1f3a5f;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-principal), var(--color-principal-claro));
   color: white;
-  border-radius: 8px;
-  padding: 32px 24px;
+  border-radius: 12px;
+  padding: 40px 28px;
   margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(20, 83, 45, 0.3);
+}
+
+.portada::before,
+.portada::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  animation: flotar 6s ease-in-out infinite;
+}
+
+.portada::before {
+  width: 160px;
+  height: 160px;
+  top: -50px;
+  right: 60px;
+}
+
+.portada::after {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  right: 200px;
+  animation-delay: 2s;
+}
+
+.portada > * {
+  position: relative;
+  z-index: 1;
 }
 
 .portada h1 {
+  color: white;
+  font-size: 36px;
   margin: 8px 0;
 }
 
@@ -19,18 +53,30 @@
 
 .boton {
   display: inline-block;
-  padding: 10px 20px;
+  padding: 12px 24px;
   background: white;
-  color: #1f3a5f;
+  color: var(--color-principal);
   text-decoration: none;
-  border-radius: 4px;
+  border-radius: 6px;
   font-weight: bold;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.boton:hover {
+  background: var(--color-resalte);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
 }
 
 .secundario {
   background: transparent;
   color: white;
-  border: 1px solid white;
+  border: 2px solid white;
+}
+
+.secundario:hover {
+  background: white;
+  color: var(--color-principal);
 }
 
 .productos {
@@ -41,9 +87,29 @@
 
 .tarjeta {
   background: white;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
   padding: 12px;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  animation: aparecer 0.6s ease both;
+}
+
+.tarjeta:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.tarjeta:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.tarjeta:nth-child(4) {
+  animation-delay: 0.3s;
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(20, 83, 45, 0.15);
+  border-color: var(--color-principal-claro);
 }
 
 .imagen {
@@ -51,11 +117,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #dbe4f0;
-  color: #1f3a5f;
+  background: var(--color-suave);
+  color: var(--color-principal);
   font-size: 48px;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .imagen img {
@@ -63,7 +130,11 @@
   height: 100%;
   object-fit: contain;
   background: white;
-  border-radius: 6px;
+  transition: transform 0.3s;
+}
+
+.tarjeta:hover .imagen img {
+  transform: scale(1.08);
 }
 
 .tarjeta h3 {
@@ -71,18 +142,29 @@
 }
 
 .categoria {
-  color: #666;
+  color: #6b8577;
   margin: 0 0 8px;
 }
 
 .precio {
   font-size: 20px;
   font-weight: bold;
+  color: var(--color-precio);
   margin: 0 0 8px;
 }
 
 .error {
   color: red;
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(18px);
+  }
 }
 
 @media (max-width: 900px) {
@@ -93,7 +175,11 @@
 
 @media (max-width: 600px) {
   .portada {
-    padding: 20px 16px;
+    padding: 24px 16px;
+  }
+
+  .portada h1 {
+    font-size: 28px;
   }
 
   .productos {
