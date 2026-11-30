@@ -10,6 +10,13 @@
   </select>
 </div>
 
+@if (productos.texto()) {
+  <p class="busqueda">
+    Resultados para "<strong>{{ productos.texto() }}</strong>"
+    <button type="button" class="limpiar" (click)="limpiarBusqueda()">Limpiar búsqueda</button>
+  </p>
+}
+
 @if (error()) {
   <p class="error">{{ error() }}</p>
 }
@@ -23,33 +30,37 @@
 }
 
 <div class="productos">
-  @for (producto of productos.productos(); track producto.id) {
+  @for (producto of filtrados(); track producto.id) {
     <div class="tarjeta">
-      <div class="imagen">
-        @if (foto(producto)) {
-          <img [src]="foto(producto)" [alt]="producto.nombre">
-        } @else {
-          {{ producto.nombre.charAt(0) }}
-        }
-      </div>
-      <h3>{{ producto.nombre }}</h3>
-      <p class="categoria">{{ producto.categoria?.nombre }}</p>
+      <a class="enlace" [routerLink]="['/producto', producto.id]">
+        <div class="imagen">
+          <span class="etiqueta">Envío a domicilio</span>
+          @if (foto(producto)) {
+            <img [src]="foto(producto)" [alt]="producto.nombre">
+          } @else {
+            {{ producto.nombre.charAt(0) }}
+          }
+        </div>
+        <p class="categoria">{{ producto.categoria?.nombre }}</p>
+        <h3>{{ producto.nombre }}</h3>
+      </a>
       <p class="precio">{{ producto.precio | currency }}</p>
       @if (producto.existencia > 0) {
-        <p>Disponibles: {{ producto.existencia }}</p>
+        <p class="stock">Disponibles: {{ producto.existencia }}</p>
       } @else {
-        <p class="error">Agotado</p>
+        <p class="stock agotado">Agotado</p>
       }
-      <div class="acciones">
-        <a [routerLink]="['/producto', producto.id]">Ver detalle</a>
-        <button type="button" [disabled]="producto.existencia === 0" (click)="agregar(producto)">
-          Agregar
-        </button>
-      </div>
+      <button type="button" [disabled]="producto.existencia === 0" (click)="agregar(producto)">
+        Agregar al carrito
+      </button>
     </div>
   } @empty {
     @if (!cargando()) {
-      <p>No hay productos en esta categoría.</p>
+      @if (productos.texto()) {
+        <p>No se encontraron productos con esa búsqueda.</p>
+      } @else {
+        <p>No hay productos en esta categoría.</p>
+      }
     }
   }
 </div>

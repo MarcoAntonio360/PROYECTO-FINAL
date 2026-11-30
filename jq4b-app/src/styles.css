@@ -21,8 +21,11 @@ body {
 }
 
 main {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
   padding: 16px;
-  max-width: 1100px;
+  max-width: 1132px;
   margin: 0 auto;
   animation: aparecer 0.5s ease;
 }
@@ -119,4 +122,28 @@ select option:focus {
 select option:checked {
   background: var(--color-principal);
   color: white;
+}
+@media (max-width: 600px) {
+  .solo-escritorio {
+    display: none !important;
+  }
+
+  table {
+    font-size: 13px !important;
+  }
+
+  th,
+  td {
+    padding: 8px 6px !important;
+  }
+
+  .acciones button {
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+  }
+
+  .acciones {
+    flex-direction: column;
+    gap: 4px !important;
+  }
 }
