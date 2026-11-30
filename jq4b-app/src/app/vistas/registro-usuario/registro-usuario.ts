@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Usuarios } from '../../servicios/usuarios';
 
 @Component({
@@ -11,6 +11,7 @@ import { Usuarios } from '../../servicios/usuarios';
 })
 export class RegistroUsuario {
   private readonly usuarios = inject(Usuarios);
+  private readonly router = inject(Router);
 
   paso = signal<'datos' | 'codigo'>('datos');
   nombre = signal('');
@@ -112,6 +113,10 @@ export class RegistroUsuario {
 
     try {
       const respuesta = await this.usuarios.verificarCodigo(correo, codigo);
+      if (respuesta.usuario) {
+        await this.router.navigate(['/inicio']);
+        return;
+      }
       this.verificado.set(true);
       this.exito.set(true);
       this.mensaje.set(respuesta.mensaje);

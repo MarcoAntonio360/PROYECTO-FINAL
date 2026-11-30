@@ -144,7 +144,7 @@ namespace Controllers
 
             if (usuario.Verificado)
             {
-                return Ok(new { mensaje = "Su correo ya estaba verificado. Puede iniciar sesión." });
+                return Ok(new { mensaje = "Su correo ya estaba verificado. Puede iniciar sesión.", usuario = (Usuario?)null });
             }
 
             if (usuario.CodigoVerificacion == null
@@ -168,7 +168,7 @@ namespace Controllers
             usuario.IntentosCodigo = 0;
             await _bd.SaveChangesAsync();
 
-            return Ok(new { mensaje = "Correo verificado. Ya puede iniciar sesión." });
+            return Ok(new { mensaje = "Correo verificado. Bienvenido.", usuario = usuario });
         }
 
         [HttpPost("reenviar-codigo")]
