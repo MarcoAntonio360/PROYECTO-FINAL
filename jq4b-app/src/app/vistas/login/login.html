@@ -1,21 +1,26 @@
-<h2>Iniciar sesión</h2>
+<div class="pagina">
+  <div class="tarjeta-login">
+    <h2>Iniciar sesión</h2>
+    <p class="subtitulo">Bienvenido de nuevo, entre a su cuenta</p>
 
-<form (ngSubmit)="entrar()">
-  <div class="campo">
-    <label>Correo</label>
-    <input type="email" name="correo" [(ngModel)]="correo">
+    <form (ngSubmit)="entrar()">
+      <div class="campo">
+        <label>Correo</label>
+        <input type="email" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correo">
+      </div>
+
+      <div class="campo">
+        <label>Contraseña</label>
+        <input type="password" name="contrasena" placeholder="Su contraseña" [(ngModel)]="contrasena">
+      </div>
+
+      <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Entrando…' : 'Entrar' }}</button>
+    </form>
+
+    @if (mensaje()) {
+      <p class="error">{{ mensaje() }}</p>
+    }
+
+    <p class="pie">¿No tiene cuenta? <a routerLink="/registro">Regístrese aquí</a></p>
   </div>
-
-  <div class="campo">
-    <label>Contraseña</label>
-    <input type="password" name="contrasena" [(ngModel)]="contrasena">
-  </div>
-
-  <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Entrando…' : 'Entrar' }}</button>
-</form>
-
-@if (mensaje()) {
-  <p class="error">{{ mensaje() }}</p>
-}
-
-<p>¿No tiene cuenta? <a routerLink="/registro">Regístrese aquí</a></p>
+</div>

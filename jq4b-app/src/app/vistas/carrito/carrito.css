@@ -1,5 +1,8 @@
 .contenedor-tabla {
   overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-borde);
+  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.08);
 }
 
 table {
@@ -10,25 +13,44 @@ table {
 
 th,
 td {
-  padding: 10px;
+  padding: 12px;
   text-align: left;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--color-borde);
 }
 
 th {
-  background: #dbe4f0;
+  background: var(--color-suave);
+  color: var(--color-principal);
+}
+
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: #f3f9f5;
+}
+
+.cantidad {
+  white-space: nowrap;
 }
 
 .cantidad span {
   display: inline-block;
-  min-width: 28px;
+  min-width: 32px;
   text-align: center;
+  font-weight: bold;
+}
+
+.cantidad button {
+  padding: 4px 11px;
 }
 
 .total {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: bold;
   text-align: right;
+  color: var(--color-principal);
 }
 
 .acciones {
@@ -38,20 +60,19 @@ th {
   gap: 8px;
 }
 
-button {
-  padding: 6px 14px;
-  cursor: pointer;
-}
-
 .principal {
-  background: #1f3a5f;
-  color: white;
-  border: none;
-  border-radius: 4px;
+  padding: 12px 28px;
+  font-size: 16px;
 }
 
-.peligro {
-  color: #b00020;
+button.peligro {
+  background: #b42318;
+  color: white;
+}
+
+button.peligro:hover:not(:disabled) {
+  background: #8a1a11;
+  box-shadow: 0 4px 10px rgba(180, 35, 24, 0.35);
 }
 
 .error {

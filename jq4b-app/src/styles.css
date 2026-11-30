@@ -1,15 +1,82 @@
 @import 'leaflet/dist/leaflet.css';
 
+:root {
+  --color-principal: #0f3d2a;
+  --color-principal-claro: #1e7a43;
+  --color-acento: #ffd814;
+  --color-acento-oscuro: #f2c200;
+  --color-resalte: #ffd814;
+  --color-precio: #12261c;
+  --color-fondo: #f1f4f2;
+  --color-texto: #12261c;
+  --color-suave: #e7efe9;
+  --color-borde: #e0e8e3;
+}
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   margin: 0;
-  background: #f5f5f5;
+  background: var(--color-fondo);
+  color: var(--color-texto);
 }
 
 main {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
   padding: 16px;
-  max-width: 1100px;
+  max-width: 1132px;
   margin: 0 auto;
+  animation: aparecer 0.5s ease;
+}
+
+h1,
+h2 {
+  color: var(--color-principal);
+}
+
+button {
+  cursor: pointer;
+  background: var(--color-acento);
+  color: var(--color-principal);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: bold;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--color-acento-oscuro);
+  color: var(--color-principal);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(242, 194, 0, 0.45);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid #c9d8ce;
+  border-radius: 6px;
+  padding: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-principal-claro);
+  box-shadow: 0 0 0 3px rgba(30, 122, 67, 0.2);
+}
+
+a {
+  color: var(--color-principal-claro);
 }
 
 .estado-ok {
@@ -22,4 +89,61 @@ main {
 
 .estado-error {
   color: red;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+select,
+::picker(select) {
+  appearance: base-select;
+}
+
+::picker(select) {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgba(15, 61, 42, 0.15);
+}
+
+select option:hover,
+select option:focus {
+  background: var(--color-suave);
+  color: var(--color-principal);
+}
+
+select option:checked {
+  background: var(--color-principal);
+  color: white;
+}
+@media (max-width: 600px) {
+  .solo-escritorio {
+    display: none !important;
+  }
+
+  table {
+    font-size: 13px !important;
+  }
+
+  th,
+  td {
+    padding: 8px 6px !important;
+  }
+
+  .acciones button {
+    padding: 5px 8px !important;
+    font-size: 12px !important;
+  }
+
+  .acciones {
+    flex-direction: column;
+    gap: 4px !important;
+  }
 }

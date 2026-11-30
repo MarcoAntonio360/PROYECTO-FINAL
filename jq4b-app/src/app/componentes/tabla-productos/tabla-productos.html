@@ -3,7 +3,7 @@
     <table>
       <thead>
         <tr>
-          <th>ID</th>
+          <th class="solo-escritorio">ID</th>
           <th>Nombre</th>
           <th>Categoría</th>
           <th>Precio</th>
@@ -14,7 +14,7 @@
       <tbody>
         @for (producto of productos(); track producto.id) {
           <tr>
-            <td>{{ producto.id }}</td>
+            <td class="solo-escritorio">{{ producto.id }}</td>
             <td>{{ producto.nombre }}</td>
             <td>{{ producto.categoria?.nombre }}</td>
             <td>{{ producto.precio | currency }}</td>

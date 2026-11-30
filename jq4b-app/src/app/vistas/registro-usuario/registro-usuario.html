@@ -1,41 +1,46 @@
-<h2>Registro de usuario</h2>
+<div class="pagina">
+  <div class="tarjeta-registro">
+    <h2>Crear cuenta</h2>
+    <p class="subtitulo">Regístrese para comprar y seguir sus pedidos</p>
 
-<form (ngSubmit)="registrar()">
-  <div class="campo">
-    <label>Nombre</label>
-    <input type="text" name="nombre" [(ngModel)]="nombre">
+    <form (ngSubmit)="registrar()">
+      <div class="campo">
+        <label>Nombre</label>
+        <input type="text" name="nombre" placeholder="Su nombre completo" [(ngModel)]="nombre">
+      </div>
+
+      <div class="campo">
+        <label>Correo</label>
+        <input type="email" name="correo" placeholder="correo@ejemplo.com" [(ngModel)]="correo">
+      </div>
+
+      <div class="campo">
+        <label>Contraseña</label>
+        <input type="password" name="contrasena" placeholder="Mínimo 6 caracteres" [(ngModel)]="contrasena">
+      </div>
+
+      <div class="campo">
+        <label>Confirmar contraseña</label>
+        <input type="password" name="confirmacion" placeholder="Repita su contraseña" [(ngModel)]="confirmacion">
+      </div>
+
+      <div class="campo">
+        <label>Teléfono (opcional)</label>
+        <input type="text" name="telefono" placeholder="Para contactarlo en la entrega" [(ngModel)]="telefono">
+      </div>
+
+      <div class="campo">
+        <label>Dirección (opcional)</label>
+        <input type="text" name="direccion" placeholder="Calle, número y colonia" [(ngModel)]="direccion">
+      </div>
+
+      <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Guardando…' : 'Crear cuenta' }}</button>
+    </form>
+
+    @if (mensaje()) {
+      <p [class.exito]="exito()" [class.error]="!exito()">{{ mensaje() }}</p>
+    }
+
+    <p class="pie">¿Ya tiene cuenta? <a routerLink="/login">Inicie sesión aquí</a></p>
   </div>
-
-  <div class="campo">
-    <label>Correo</label>
-    <input type="email" name="correo" [(ngModel)]="correo">
-  </div>
-
-  <div class="campo">
-    <label>Contraseña</label>
-    <input type="password" name="contrasena" [(ngModel)]="contrasena">
-  </div>
-
-  <div class="campo">
-    <label>Confirmar contraseña</label>
-    <input type="password" name="confirmacion" [(ngModel)]="confirmacion">
-  </div>
-
-  <div class="campo">
-    <label>Teléfono (opcional)</label>
-    <input type="text" name="telefono" [(ngModel)]="telefono">
-  </div>
-
-  <div class="campo">
-    <label>Dirección (opcional)</label>
-    <input type="text" name="direccion" [(ngModel)]="direccion">
-  </div>
-
-  <button type="submit" [disabled]="cargando()">{{ cargando() ? 'Guardando…' : 'Crear cuenta' }}</button>
-</form>
-
-@if (mensaje()) {
-  <p [class.exito]="exito()" [class.error]="!exito()">{{ mensaje() }}</p>
-}
-
-<p>¿Ya tiene cuenta? <a routerLink="/login">Inicie sesión aquí</a></p>
+</div>

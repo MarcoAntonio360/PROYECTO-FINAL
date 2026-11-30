@@ -17,7 +17,7 @@ export class Grafica implements OnDestroy {
 
   private readonly lienzo = viewChild<ElementRef<HTMLCanvasElement>>('lienzo');
   private grafico: Chart | null = null;
-  private readonly paleta = ['#1f3a5f', '#e07a1f', '#2e8b57', '#c0392b', '#8e44ad', '#16a0b5'];
+  private readonly paleta = ['#14532d', '#1e7a43', '#2f9e5c', '#5cb985', '#8fd1ab', '#c4e8d3'];
 
   constructor() {
     effect(() => {
@@ -32,6 +32,9 @@ export class Grafica implements OnDestroy {
 
       this.destruir();
 
+      const circular = tipo === 'pie' || tipo === 'doughnut';
+      const linea = tipo === 'line';
+
       this.grafico = new Chart(lienzo.nativeElement, {
         type: tipo,
         data: {
@@ -40,21 +43,36 @@ export class Grafica implements OnDestroy {
             {
               label: nombreDatos,
               data: valores,
-              backgroundColor: tipo === 'line' ? '#1f3a5f' : this.paleta,
-              borderColor: '#1f3a5f'
+              backgroundColor: linea ? 'rgba(30, 122, 67, 0.15)' : this.paleta,
+              borderColor: linea ? '#1e7a43' : circular ? 'white' : this.paleta,
+              borderWidth: linea ? 3 : circular ? 3 : 0,
+              borderRadius: tipo === 'bar' ? 8 : 0,
+              fill: linea,
+              tension: 0.35,
+              pointBackgroundColor: '#14532d',
+              pointRadius: 5
             }
           ]
         },
-                options: {
+        options: {
           responsive: true,
           maintainAspectRatio: false,
           plugins: {
-            title: { display: true, text: titulo },
-            legend: { display: tipo === 'pie' || tipo === 'doughnut' }
+            title: {
+              display: true,
+              text: titulo,
+              color: '#14532d',
+              font: { size: 16, weight: 'bold' },
+              padding: { bottom: 12 }
+            },
+            legend: { display: circular, position: 'bottom' }
           },
-          scales: {
-            y: { beginAtZero: true, ticks: { precision: 0 } }
-          }
+          scales: circular
+            ? {}
+            : {
+                x: { grid: { display: false } },
+                y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#e3e8e5' } }
+              }
         }
       });
     });
